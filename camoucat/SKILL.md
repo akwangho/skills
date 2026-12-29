@@ -110,6 +110,17 @@ required and this route fails, fall back to Google Flow
 | Output ratio varies | Gemini picks the ratio from the prompt text (observed 1152x864 and 1408x768 on the same day); put 「圖片比例是4:3」 style wording in the prompt when the ratio matters |
 | Thinking mode quality | ~2 images/day on free tier; Flash (default) is ~100/day |
 
+## Camoucat 遷移實驗（2026-12-29，已回退）
+
+曾把底層換成正式的 Camoucat（daijro/camoucat，npm `camoucat@0.5.12` + browser
+`159.0-beta.48`，driver 腳本走 Playwright API），結果：
+1. **畫面顯示異常**（大量字元與圖形渲染不出來 — 使用者目視確認）；
+2. **Gemini 登入狀態在執行中掉線**（回應「您登入了沒？…無法為您建立任何圖片」，有頭與 headless 都會）；
+3. `npx camoucat fetch` 會把 camoufox-cli 的瀏覽器快取整個換成 Camoucat.app beta.48。
+已回退：刪除 Camoucat.app、`camoufox-cli install` 重裝 159.0-beta.43。結論：短期維持
+camoufox-cli 0.8.0 + 其搭配的瀏覽器；等上游（Bin-Huang/camoufox-cli 或 CamouBrowser/skills
+的 MCP 路線）正式支援 camoucat 再評估。
+
 ## Session hygiene
 
 - One fresh chat per image is polite but not required; conversations persist in the account.
