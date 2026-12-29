@@ -147,6 +147,14 @@ Run the diagnostic scripts with the venv interpreter:
 - 帳號變體差異（2026-12-29 觀察）：A（akwangho）有左側「上傳項目」、tray 上傳正常；B（akwanghoho）與 D（paul.ho@commscope）無「上傳項目」、tray 上傳靜默失效 → 一律走 maseQ API 上傳。專案重用時 `FLOW_PROJECT_NAME` 要**每帳號不同**（如 `wordgo-l6-simple-acct4`），state 檔才不會互踩。
 - 尺寸守衛照舊：下載後 `sips -g pixelWidth -g pixelHeight` 確認橫向（4:3 → 1152x864）。
 
+## 自動化瀏覽器被風控（PUBLIC_ERROR_UNUSUAL_ACTIVITY，2026-12-29）
+
+- 現象：新登入的帳號（ruckusnetworks）用**自動化 profile**（Playwright/Chrome）生成時，一律回 `PUBLIC_ERROR_UNUSUAL_ACTIVITY`（純文字生成也被拒）；**同一帳號在使用者自己的瀏覽器**手動生成完全正常。
+- 判讀：不是帳號整體被封，是「這個自動化 Chrome profile + session」被風控；錯誤從生成 RPC `Z9cAtf` 的回應看到（`type.googleapis.com/google.rpc.ErrorInfo`）。
+- **退路（已成功）**：請使用者在**自己的瀏覽器**開 Flow、手動上傳參考圖 + 貼提示詞生成；agent 用 `api.list_asset_ids`/`asset_info`（raw 內含完整提示詞與參考圖 id）比對提示詞關鍵字下載對應資產。注意同一提示詞可能有多個資產（失敗殘留），以 raw 裡「是否帶參考圖 id + 時間戳」挑正確那筆。
+- 錯誤卡的 UI 文字可能為空，偵測要靠 RPC 回應而非畫面文字。
+- 帳號庫存補充：acct3 = ruckusnetworks 帳號（2026-12-29 登入，被風控中，手動可用）。
+
 ## More
 
 - Full zh-TW selector table, UI structure notes, and code-path map: [reference.md](reference.md)
