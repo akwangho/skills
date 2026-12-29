@@ -1,9 +1,11 @@
 ---
-name: gemini-image
+name: camoucat
 description: Operate the Gemini web UI (gemini.google.com) through the camoufox-cli anti-detect browser to generate images with Nano Banana 3 for free — one-time headed Google login, then fully headless generation with original-size download capture. Use when the user asks to generate images via Gemini UI, or as a fallback image platform when Google Flow is rate-limited or blocked.
 ---
 
-# Gemini UI image generation
+# Camoucat — Gemini UI image generation
+
+（前身名稱 gemini-image；工具為 camoufox-cli。帳號 email 一律記在本地登錄檔 `~/.config/ai-image-accounts.md`，不寫進本 skill。）
 
 Drive the Gemini web interface with [`camoufox-cli`](https://github.com/Bin-Huang/camoufox-cli)
 (anti-detect Firefox; C++-level fingerprint spoofing). Flow verified end-to-end on a zh-TW

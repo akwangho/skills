@@ -100,10 +100,10 @@ Run the diagnostic scripts with the venv interpreter:
 
 | 帳號 | FLOW_HOME（profile 前綴） | 備註 |
 |---|---|---|
-| A | `~/.google-flow-skill` | akwangho@gmail.com，主要帳號，agent UI 完整 |
-| B | `~/.google-flow-skill-acct2` | akwanghoho@gmail.com |
-| C | `~/.google-flow-skill-acct3` | ruckusnetworks 帳號（2026-12-29 由使用者登入；自動化 profile 被風控中，手動可用） |
-| D | `~/.google-flow-skill-acct4` | paul.ho@commscope.com（2026-12-29 新增登入） |
+| A | `~/.google-flow-skill` | 主要帳號，agent UI 完整（email 見本地帳號登錄檔） |
+| B | `~/.google-flow-skill-acct2` | （email 見本地帳號登錄檔） |
+| C | `~/.google-flow-skill-acct3` | 2026-12-29 由使用者登入；自動化 profile 被風控中，手動可用 |
+| D | `~/.google-flow-skill-acct4` | 2026-12-29 新增登入 |
 
 - 切換：`export FLOW_HOME="$HOME/.google-flow-skill-acctN"` + `FLOW_CHROME_PROFILE="$FLOW_HOME/session/flowbot-profile"`。
 - 新增帳號：`mkdir -p $FLOW_HOME/session/flowbot-profile` 後跑 `google-flow login`（有頭視窗，使用者手動登入），完成後 `google-flow status` 驗證。
@@ -144,16 +144,16 @@ Run the diagnostic scripts with the venv interpreter:
 - **順序很重要**：先 attach、再打字、後送出。`submit_prompt()` 會先 Control+A 再打字，若先打字再 attach 也安全（chip 不在 contenteditable 內），但絕不要在 attach 後用 submit_prompt 重打。
 - **Flow 代理模式**：新專案可能預設代理 ON（`button[aria-label="Flow 代理"][aria-pressed=true]`），此時設定面板只剩影片模型、無法設比例。點一下切 OFF 即可恢復 🍌 模型選單與比例設定。
 - 上傳素材可能遇到一次性授權「我同意」按鈕（tray 內），要點掉授權才會繼續。
-- 帳號變體差異（2026-12-29 觀察）：A（akwangho）有左側「上傳項目」、tray 上傳正常；B（akwanghoho）與 D（paul.ho@commscope）無「上傳項目」、tray 上傳靜默失效 → 一律走 maseQ API 上傳。專案重用時 `FLOW_PROJECT_NAME` 要**每帳號不同**（如 `wordgo-l6-simple-acct4`），state 檔才不會互踩。
+- 帳號變體差異（2026-12-29 觀察）：A 有左側「上傳項目」、tray 上傳正常；B 與 D 無「上傳項目」、tray 上傳靜默失效 → 一律走 maseQ API 上傳。專案重用時 `FLOW_PROJECT_NAME` 要**每帳號不同**（如 `wordgo-l6-simple-acct4`），state 檔才不會互踩。
 - 尺寸守衛照舊：下載後 `sips -g pixelWidth -g pixelHeight` 確認橫向（4:3 → 1152x864）。
 
 ## 自動化瀏覽器被風控（PUBLIC_ERROR_UNUSUAL_ACTIVITY，2026-12-29）
 
-- 現象：新登入的帳號（ruckusnetworks）用**自動化 profile**（Playwright/Chrome）生成時，一律回 `PUBLIC_ERROR_UNUSUAL_ACTIVITY`（純文字生成也被拒）；**同一帳號在使用者自己的瀏覽器**手動生成完全正常。
+- 現象：新登入的帳號（acct3）用**自動化 profile**（Playwright/Chrome）生成時，一律回 `PUBLIC_ERROR_UNUSUAL_ACTIVITY`（純文字生成也被拒）；**同一帳號在使用者自己的瀏覽器**手動生成完全正常。
 - 判讀：不是帳號整體被封，是「這個自動化 Chrome profile + session」被風控；錯誤從生成 RPC `Z9cAtf` 的回應看到（`type.googleapis.com/google.rpc.ErrorInfo`）。
 - **退路（已成功）**：請使用者在**自己的瀏覽器**開 Flow、手動上傳參考圖 + 貼提示詞生成；agent 用 `api.list_asset_ids`/`asset_info`（raw 內含完整提示詞與參考圖 id）比對提示詞關鍵字下載對應資產。注意同一提示詞可能有多個資產（失敗殘留），以 raw 裡「是否帶參考圖 id + 時間戳」挑正確那筆。
 - 錯誤卡的 UI 文字可能為空，偵測要靠 RPC 回應而非畫面文字。
-- 帳號庫存補充：acct3 = ruckusnetworks 帳號（2026-12-29 登入，被風控中，手動可用）。
+- 帳號 email 一律記在本地登錄檔（`~/.config/ai-image-accounts.md`），不寫進 skill。
 
 ## More
 
