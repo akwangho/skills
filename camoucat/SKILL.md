@@ -107,6 +107,7 @@ required and this route fails, fall back to Google Flow
 | Stuck on 「正在使用 Nano Banana 3 生成圖片」 | Keep waiting; 60–120 s is normal, the status text stays in the DOM even after success — check for 「你的圖片準備好了」 instead |
 | No 「下載原尺寸圖片」 anywhere | Gemini UI changed; the download lives in lightbox 「更多選項」 → 「下載」 |
 | Artifact dir empty | Download click raced the marker; retry the click, then re-`find` |
+| Output ratio varies | Gemini picks the ratio from the prompt text (observed 1152x864 and 1408x768 on the same day); put 「圖片比例是4:3」 style wording in the prompt when the ratio matters |
 | Thinking mode quality | ~2 images/day on free tier; Flash (default) is ~100/day |
 
 ## Session hygiene
