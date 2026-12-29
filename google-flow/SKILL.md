@@ -102,7 +102,7 @@ Run the diagnostic scripts with the venv interpreter:
 |---|---|---|
 | A | `~/.google-flow-skill` | akwangho@gmail.com，主要帳號，agent UI 完整 |
 | B | `~/.google-flow-skill-acct2` | akwanghoho@gmail.com |
-| C | `~/.google-flow-skill-acct3` | 第三帳號（當初由登入畫面建立） |
+| C | `~/.google-flow-skill-acct3` | ruckusnetworks 帳號（2026-12-29 由使用者登入；自動化 profile 被風控中，手動可用） |
 | D | `~/.google-flow-skill-acct4` | paul.ho@commscope.com（2026-12-29 新增登入） |
 
 - 切換：`export FLOW_HOME="$HOME/.google-flow-skill-acctN"` + `FLOW_CHROME_PROFILE="$FLOW_HOME/session/flowbot-profile"`。
