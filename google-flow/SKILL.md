@@ -134,6 +134,19 @@ Run the diagnostic scripts with the venv interpreter:
 - **輸出格式**：CLI 存 `<name>.png` 實為 JPEG，用 `file` 判斷後改名；用 PIL/sips 壓到目標大小（例：1280px、q82 → 200-320KB）。
 - 佇列 runner 範例（多 pass、限額標記、帳號輪替、守衛）：`/tmp/wordgo2/flow_runner.sh`（2026-12-29 版本）。
 
+## 參考圖（image-to-image）實戰（2026-12-29，WordGo 第六級 33 句重造）
+
+- venv 的 `flow.py` 已擴充 `--image <file>` / `--refs a.png,b.png`（`_attach_refs` + `upload_media`），但 **tray 上傳按鈕在新帳號變體（acct2/acct4）上會靜默失效**：chooser 有開、set_files 有設，但 blob 讀取與 `maseQ` 上傳 RPC 完全沒發出。
+- **可靠上傳法（已實測）**：直接打 `maseQ` batchexecute RPC。payload（f.req 內層 JSON）：
+  `[[null,22,null,null,null,"<project-uuid>"], "<base64檔案>", "<mime>", 1, null,null,null,null, "<filename>", null, "<UUID大寫>", "<UUID大寫>"]`
+  POST 到 `https://flow.google.com/_/AiSandboxAngularFrontend/data/batchexecute?rpcids=maseQ&source-path=%2Fproject%2F<uuid>&bl=<bl>&f.sid=<sid>`，body 為 `f.req=<urlencode([[[ "maseQ", <inner json>, null, "generic" ]]]）>&at=<at>`；session（at/sid/bl/cookies）用 `api.export_from_page(page)` 取得。回傳 `[<assetId>, <projectId>, <sceneId>, ...]`。實作見 `/tmp/wordgo3/gen_ref.py` 的 `upload_monkey_api()`（要做進 venv 時搬過去即可）。
+- **附加（attach）正確姿勢**：上傳後 reload 專案頁 → canvas 會出現以檔名為 aria-label 的 tile（如 `monkey.png`）→ hover tile → 點 tile 上的「更多選項」→ menuitem「**新增至提示詞**」→ chip 出現在 `flow-ingredient-bar`。**驗證 chip img src 的 asb token 與 tile img src 一致**，確認附的是對的圖。
+- **順序很重要**：先 attach、再打字、後送出。`submit_prompt()` 會先 Control+A 再打字，若先打字再 attach 也安全（chip 不在 contenteditable 內），但絕不要在 attach 後用 submit_prompt 重打。
+- **Flow 代理模式**：新專案可能預設代理 ON（`button[aria-label="Flow 代理"][aria-pressed=true]`），此時設定面板只剩影片模型、無法設比例。點一下切 OFF 即可恢復 🍌 模型選單與比例設定。
+- 上傳素材可能遇到一次性授權「我同意」按鈕（tray 內），要點掉授權才會繼續。
+- 帳號變體差異（2026-12-29 觀察）：A（akwangho）有左側「上傳項目」、tray 上傳正常；B（akwanghoho）與 D（paul.ho@commscope）無「上傳項目」、tray 上傳靜默失效 → 一律走 maseQ API 上傳。專案重用時 `FLOW_PROJECT_NAME` 要**每帳號不同**（如 `wordgo-l6-simple-acct4`），state 檔才不會互踩。
+- 尺寸守衛照舊：下載後 `sips -g pixelWidth -g pixelHeight` 確認橫向（4:3 → 1152x864）。
+
 ## More
 
 - Full zh-TW selector table, UI structure notes, and code-path map: [reference.md](reference.md)

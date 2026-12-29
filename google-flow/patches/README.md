@@ -33,6 +33,14 @@ additive selector patterns, not rewrites.
 | `flow_provider/download.py` | tile overflow menu `更多選項`; direct tile download button `aria-label*="下載"` (+ es `Descargar`, en `Download`) |
 | `flow_provider/credits.py` | account chip `div[role="button"][aria-label*="帳戶詳細資料"]`; credit regex accepts `點`/`積分` (e.g. "50 點 Google Flow 點數") |
 | `flow_provider/wait.py` | retry button `aria-label*="重試"` (+ es `eintentar`, en `Retry`) |
+| `flow_provider/canvas.py` | 2026-12-29: add-ingredients menu `aria-label="在提示詞輸入框新增素材"`; upload button `上傳媒體`; add-to-prompt `新增至提示詞`; one-time consent button `我同意` clicked after attaching |
+| `flow_provider/project.py` (extra) | 2026-12-29: `wait_for_url("**/project/**")` timeouts raised 20 s → 60 s (project navigation on cold profiles can exceed 20 s) |
+| `flow_provider/browser.py` (extra) | 2026-12-29: optional `--host-resolver-rules` injection from `/tmp/wordgo3/flow_dns.py` (best effort; silently skipped when the file is absent) — a workaround for a broken local resolver, pin Google hosts to IPs resolved via `dig +tcp @8.8.8.8` |
+
+Note (2026-12-29): the tray upload button (`上傳媒體`) is **silently broken on
+newer account variants** — use the `maseQ` RPC upload instead (see SKILL.md
+「參考圖（image-to-image）實戰」). The browser-side attach that DOES work is the
+canvas tile menu (hover → 更多選項 → 新增至提示詞).
 
 ## Notes
 
